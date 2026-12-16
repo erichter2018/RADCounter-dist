@@ -50,8 +50,8 @@
   </a>
 <a class="card" href="../features/accession-privacy.html">
     <div class="card-top"><span class="card-cat">🗓️ Shifts &amp; Records</span></div>
-    <h3>Private Accession Handling</h3>
-    <p>Accessions are stored hashed, never raw, and patient information is kept in memory only — never written to disk.</p>
+    <h3>Private Accession Handling &amp; Database Encryption</h3>
+    <p>Local database is encrypted at rest with SQLCipher (AES-256 + DPAPI), accessions are indexed by salted SHA-256 hash, and patient names/MRNs live in memory only.</p>
   </a>
 <a class="card" href="../features/shifts.html">
     <div class="card-top"><span class="card-cat">🗓️ Shifts &amp; Records</span></div>
@@ -60,7 +60,7 @@
   </a></div>
 </main>
 <footer class="footer">
-  <div>Documents <strong>RADCounter v6.0.6</strong> · built 2026-12-03</div>
+  <div>Documents <strong>RADCounter v7.0.0</strong> · built 2026-12-16</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "../";</script>

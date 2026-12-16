@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Cloud Backup — RADCounter docs</title>
+<title>Encrypted OneDrive Backup — RADCounter docs</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
@@ -40,22 +40,23 @@
 <article class="feature">
   <div class="feature-head">
     <div class="crumbs"><a href="../index.html">Home</a> › <a href="../category/platform.html">Setup &amp; Platform</a></div>
-    <h1>Cloud Backup</h1>
-    <p class="brief">Optionally back up your records to OneDrive or Dropbox so a shift's history survives a machine change.</p>
+    <h1>Encrypted OneDrive Backup</h1>
+    <p class="brief">Automatically back up your records to OneDrive with client-side AES-256-GCM encryption (.db.enc) so your shift history survives a machine change.</p>
   </div>
   <div class="feature-cols">
     <div class="feature-body">
       
       <h2>What it does</h2>
-<p>RADCounter can back up its local records to your own OneDrive or Dropbox, so your shift history isn&#39;t tied to a single machine. It&#39;s opt-in and uses your own cloud account.</p>
+<p>RADCounter backs up your local records to your own OneDrive folder, encrypting every backup client-side with <strong>AES-256-GCM</strong> (<code>.db.enc</code>) before writing it to OneDrive. On first run after upgrading, any legacy unencrypted <code>.db</code> backups in your OneDrive backup folder are automatically encrypted to <code>.db.enc</code> and the plaintext originals removed.</p>
 <h2>How to turn it on / set it up</h2>
-<p>Under <strong>Settings → Backup</strong>, check <strong>Enable OneDrive backup</strong> and/or <strong>Enable Dropbox backup</strong> and point it at your folder.</p>
+<p>Under <strong>Settings → Backup</strong>, check <strong>Enable encrypted OneDrive backup (AES-256-GCM)</strong> and choose your schedule (after shift ends, hourly, daily, or manual).</p>
 <h2>Using it</h2>
-<p>Once enabled, backups happen in the background. If you move to a new machine, restoring from the backup brings your history with you.</p>
+<p>Once enabled, encrypted backups happen in the background. To restore on a new machine, import your exported settings file (which carries your local salt / decryption key) and restore any <code>.db.enc</code> backup from <strong>Settings → Backup</strong>.</p>
 <h2>Tips &amp; gotchas</h2>
 <ul>
-<li>Backups carry the same privacy posture as the local database: accessions are hashed and no patient information is included ([[accession-privacy]]).</li>
-<li>It&#39;s your cloud account, not a RADCounter server — nothing is uploaded anywhere you don&#39;t control.</li>
+<li>The encryption key is derived from your local per-installation salt (stored in DPAPI-protected <code>settings/security.json</code>), which is <strong>never uploaded to OneDrive</strong> — so all new backups and migrated <code>.db.enc</code> files are unreadable ciphertext in OneDrive.</li>
+<li><strong>After upgrading from an earlier version:</strong> Empty your OneDrive cloud Recycle Bin (and remove any old Dropbox <code>Apps/RVU Counter</code> folder if you previously used Dropbox) so historical pre-encryption <code>.db</code> files do not remain in cloud retention.</li>
+<li>Keep a secure copy of your exported settings (<strong>Tools → Export Settings</strong>, stored offline or in a password manager — never in OneDrive) so you can use <strong>Tools → Import Settings</strong> to decrypt your OneDrive backups on a new PC.</li>
 </ul>
 
     </div>
@@ -63,13 +64,13 @@
       <h4>At a glance</h4>
       <div class="meta-row"><span class="meta-k">Category</span><span class="meta-v"><a href="../category/platform.html">⚙️ Setup &amp; Platform</a></span></div>
     <div class="meta-row"><span class="meta-k">Stage</span><span class="meta-v">Always on</span></div>
-      <h4>Related</h4><ul class="rel-list"><li><a href="../features/records-database.html">Local Records Database</a></li><li><a href="../features/accession-privacy.html">Private Accession Handling</a></li></ul>
+      <h4>Related</h4><ul class="rel-list"><li><a href="../features/records-database.html">Local Records Database</a></li><li><a href="../features/accession-privacy.html">Private Accession Handling &amp; Database Encryption</a></li></ul>
     </aside>
   </div>
 </article>
 </main>
 <footer class="footer">
-  <div>Documents <strong>RADCounter v6.0.6</strong> · built 2026-12-03</div>
+  <div>Documents <strong>RADCounter v7.0.0</strong> · built 2026-12-16</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "../";</script>

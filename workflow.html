@@ -148,8 +148,8 @@
   </a>
 <a class="card" href="features/cloud-backup.html">
     <div class="card-top"><span class="card-cat">⚙️ Setup &amp; Platform</span></div>
-    <h3>Cloud Backup</h3>
-    <p>Optionally back up your records to OneDrive or Dropbox so a shift's history survives a machine change.</p>
+    <h3>Encrypted OneDrive Backup</h3>
+    <p>Automatically back up your records to OneDrive with client-side AES-256-GCM encryption (.db.enc) so your shift history survives a machine change.</p>
   </a>
 <a class="card" href="features/liveness-lights.html">
     <div class="card-top"><span class="card-cat">⚙️ Setup &amp; Platform</span><span class="card-since">since 5.1.0</span></div>
@@ -168,13 +168,13 @@
   </a>
 <a class="card" href="features/accession-privacy.html">
     <div class="card-top"><span class="card-cat">🗓️ Shifts &amp; Records</span></div>
-    <h3>Private Accession Handling</h3>
-    <p>Accessions are stored hashed, never raw, and patient information is kept in memory only — never written to disk.</p>
+    <h3>Private Accession Handling &amp; Database Encryption</h3>
+    <p>Local database is encrypted at rest with SQLCipher (AES-256 + DPAPI), accessions are indexed by salted SHA-256 hash, and patient names/MRNs live in memory only.</p>
   </a></div></section>
 </div>
 </main>
 <footer class="footer">
-  <div>Documents <strong>RADCounter v6.0.6</strong> · built 2026-12-03</div>
+  <div>Documents <strong>RADCounter v7.0.0</strong> · built 2026-12-16</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "";</script>

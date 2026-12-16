@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Private Accession Handling — RADCounter docs</title>
+<title>Private Accession Handling &amp; Database Encryption — RADCounter docs</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 
@@ -40,20 +40,20 @@
 <article class="feature">
   <div class="feature-head">
     <div class="crumbs"><a href="../index.html">Home</a> › <a href="../category/shift.html">Shifts &amp; Records</a></div>
-    <h1>Private Accession Handling</h1>
-    <p class="brief">Accessions are stored hashed, never raw, and patient information is kept in memory only — never written to disk.</p>
+    <h1>Private Accession Handling &amp; Database Encryption</h1>
+    <p class="brief">Local database is encrypted at rest with SQLCipher (AES-256 + DPAPI), accessions are indexed by salted SHA-256 hash, and patient names/MRNs live in memory only.</p>
   </div>
   <div class="feature-cols">
     <div class="feature-body">
       
       <h2>What it does</h2>
-<p>RADCounter is built to hold no protected health information at rest. Study accessions are stored as a <strong>hash</strong>, not the raw value, so records can still be matched and de-duplicated without keeping an identifier. Any patient information the app touches lives in memory only and is never persisted.</p>
+<p>RADCounter encrypts its local SQLite database at rest using <strong>SQLCipher (AES-256)</strong> with a per-user key protected by Windows DPAPI. Study accessions are indexed by a salted SHA-256 hash (using a DPAPI-protected per-installation salt), and original accessions kept for Clario lookup stay inside the encrypted local database and are redacted from application logs. Patient names and MRNs are held in volatile memory only and are never written to disk.</p>
 <h2>Using it</h2>
-<p>This is automatic and unconditional — there&#39;s nothing to switch on. It applies to the local database and to anything that gets backed up.</p>
+<p>This is automatic and unconditional — existing plaintext databases and OneDrive backups are upgraded to encrypted storage automatically on first run.</p>
 <h2>Tips &amp; gotchas</h2>
 <ul>
-<li>Because hashing is deterministic, a repeated accession still matches (so duplicate-suppression works) without the raw value ever being stored.</li>
-<li>The docs site itself contains no patient data of any kind.</li>
+<li>Export your settings (<strong>Tools → Export Settings</strong>) and store the file securely (e.g., in a password manager) — it holds your recovery salt needed to decrypt OneDrive backups on a new PC.</li>
+<li>RADCounter is an administrative productivity tool, not an FDA-cleared medical device. Always verify critical findings and patient details in Clario/PACS.</li>
 </ul>
 
     </div>
@@ -61,13 +61,13 @@
       <h4>At a glance</h4>
       <div class="meta-row"><span class="meta-k">Category</span><span class="meta-v"><a href="../category/shift.html">🗓️ Shifts &amp; Records</a></span></div>
     <div class="meta-row"><span class="meta-k">Stage</span><span class="meta-v">Always on</span></div>
-      <h4>Related</h4><ul class="rel-list"><li><a href="../features/records-database.html">Local Records Database</a></li><li><a href="../features/cloud-backup.html">Cloud Backup</a></li></ul>
+      <h4>Related</h4><ul class="rel-list"><li><a href="../features/records-database.html">Local Records Database</a></li><li><a href="../features/cloud-backup.html">Encrypted OneDrive Backup</a></li></ul>
     </aside>
   </div>
 </article>
 </main>
 <footer class="footer">
-  <div>Documents <strong>RADCounter v6.0.6</strong> · built 2026-12-03</div>
+  <div>Documents <strong>RADCounter v7.0.0</strong> · built 2026-12-16</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "../";</script>
