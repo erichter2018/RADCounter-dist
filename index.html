@@ -47,20 +47,20 @@
 </section>
 
   <section class="module">
-    <h2>✨ New in v7.0.4</h2>
+    <h2>✨ New in v7.0.5</h2>
     <div class="spotlight">
       
       <div class="spot-ver spot-newest">
+        <div class="spot-head"><span class="spot-vnum">v7.0.5</span><span class="spot-title">Cleaner bottom status bar</span></div>
+        <ul><li>Removed the Mosaic Bridge light from the bottom bar (now Clario CDP and MosaicTools only).</li><li>Cleaned up status tooltips and labels to remove MT-BR and bridge wording.</li></ul>
+      </div>
+      <div class="spot-ver">
         <div class="spot-head"><span class="spot-vnum">v7.0.4</span><span class="spot-title">IP Stat % fixes &amp; MT Classic tooltip</span></div>
         <ul><li>Fixed IP Stat % missing studies during fast transitions and late Clario reads: per-accession 5 s cooldown when CDP is connected (no global 60 s stall), pending-queue records pick up and merge late-arriving Clario clas…</li><li>Clarified the Mosaic Bridge status-bar tooltip when connected to MT Classic (expected off; only included in MT-BR).</li></ul>
       </div>
       <div class="spot-ver">
         <div class="spot-head"><span class="spot-vnum">v7.0.3</span><span class="spot-title">Clario CDP patient-class fallback</span></div>
         <ul><li>Uses RADCounter's live Clario (InteleOrchestrator) CDP connection to read Priority and Patient Class when MosaicTools doesn't provide a class or isn't connected (falling back to UIA if CDP is unavailable), and back-fi…</li><li>Prevents blank duplicate Priority/Class/Accession labels in InteleOrchestrator's DOM from overwriting populated values during CDP extraction.</li></ul>
-      </div>
-      <div class="spot-ver">
-        <div class="spot-head"><span class="spot-vnum">v7.0.2</span><span class="spot-title">InteleOrchestrator CSRF fix</span></div>
-        <ul><li>Fixed Clario (InteleOrchestrator) work-unit ledger reads returning empty after the update added CSRF validation (now sends `X-XSRF-TOKEN` from the `XSRF-TOKEN` cookie), resolving the false &quot;Clario is connected but ret…</li><li>Reports HTTP/RPC errors from Clario instead of silently treating them as an empty worklist, separates studies with no work units priced yet from an empty ledger, and logs failed/empty polls at debug level (counts and …</li></ul>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
 </section>
 </main>
 <footer class="footer">
-  <div>Documents <strong>RADCounter v7.0.4</strong> · built 2026-12-28</div>
+  <div>Documents <strong>RADCounter v7.0.5</strong> · built 2026-12-28</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "";</script>
