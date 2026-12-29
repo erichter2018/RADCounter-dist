@@ -47,20 +47,20 @@
 </section>
 
   <section class="module">
-    <h2>✨ New in v7.0.6</h2>
+    <h2>✨ New in v7.0.7</h2>
     <div class="spotlight">
       
       <div class="spot-ver spot-newest">
+        <div class="spot-head"><span class="spot-vnum">v7.0.7</span><span class="spot-title">MSAA Idle Backoff &amp; Pipe Startup Fix</span></div>
+        <ul><li>Preserved MosaicMsaaReader's idle reason (no study / minimized) across its 500 ms retry window so PerformMosaicScan no longer falls through to UIA during idle backoff.</li><li>Skipped background MSAA/UIA scrapes while the MosaicTools pipe is connected and waiting for its first study_data payload.</li></ul>
+      </div>
+      <div class="spot-ver">
         <div class="spot-head"><span class="spot-vnum">v7.0.6</span><span class="spot-title">MSAA Reader &amp; Lower CPU Usage</span></div>
         <ul><li>Added a direct MSAA Mosaic reader used whenever MosaicTools isn't connected, with priority order MT Pipe → MSAA → UIA (UIA only as last-resort fallback). Runs on a dedicated background thread with timeouts and backoff…</li><li>Fixed high idle CPU usage by updating Recent Studies in place every 5 s, skipping unchanged This Shift bar and Stat row rebuilds, moving the window drop shadow to a static background layer, and throttling the 500 ms a…</li></ul>
       </div>
       <div class="spot-ver">
         <div class="spot-head"><span class="spot-vnum">v7.0.5</span><span class="spot-title">Cleaner bottom status bar</span></div>
         <ul><li>Removed the Mosaic Bridge light from the bottom bar (now Clario CDP and MosaicTools only).</li><li>Cleaned up status tooltips and labels to remove MT-BR and bridge wording.</li></ul>
-      </div>
-      <div class="spot-ver">
-        <div class="spot-head"><span class="spot-vnum">v7.0.4</span><span class="spot-title">IP Stat % fixes &amp; MT Classic tooltip</span></div>
-        <ul><li>Fixed IP Stat % missing studies during fast transitions and late Clario reads: per-accession 5 s cooldown when CDP is connected (no global 60 s stall), pending-queue records pick up and merge late-arriving Clario clas…</li><li>Clarified the Mosaic Bridge status-bar tooltip when connected to MT Classic (expected off; only included in MT-BR).</li></ul>
       </div>
     </div>
   </section>
@@ -89,7 +89,7 @@
 </section>
 </main>
 <footer class="footer">
-  <div>Documents <strong>RADCounter v7.0.6</strong> · built 2026-12-29</div>
+  <div>Documents <strong>RADCounter v7.0.7</strong> · built 2026-12-29</div>
   <div class="footer-quiet">Internal tooling documentation. No patient data appears anywhere on this site.</div>
 </footer>
 <script>window.__REL = "";</script>
