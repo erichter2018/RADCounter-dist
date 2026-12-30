@@ -1,0 +1,4 @@
+## Fixes
+- **Fixed false "Clario shows N signed studies that RadCounter hasn't recorded" warnings:** The divergence check now counts only distinct studies signed during the active shift window (`shiftStart - 2 min` to `now + 15 min`, compared in UTC) that are absent from both the current shift and the past 7 days of history. Pre-shift rows, split/restarted shifts, addenda, duplicate Clario rows, and rows without a signed timestamp no longer trigger false alerts.
+- **Safer accession-format mismatch check:** Only warns when Clario actually returns in-shift rows (or rows lacking signed timestamps) and none match.
+- **Better Clario divergence diagnostics:** Logs a PHI-safe count breakdown (`total`, `inShift`, `matchedCurrent`, `matchedRecent`, `unmatchedInShift`, `outOfWindow`, `noSignedTime`) at debug level whenever rows fall outside the shift window or go unmatched.
